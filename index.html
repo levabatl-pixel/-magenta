@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>итд magenta — скачать</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    background: #0d0612;
+    color: #f4e9ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 0, 200, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 90%, rgba(180, 0, 255, 0.22), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.12), transparent 60%);
+    z-index: -1;
+    animation: bgshift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgshift {
+    0%   { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.15) translate(-2%, 2%); }
+  }
+
+  header {
+    text-align: center;
+    padding: 90px 20px 60px;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #ff00cc, #ff4dff, #c400ff, #ff00cc);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: flow 6s linear infinite;
+    text-shadow: 0 0 60px rgba(255, 0, 204, 0.35);
+    line-height: 1;
+  }
+
+  @keyframes flow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #ff66dd;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 6px;
+    height: 28px;
+    background: linear-gradient(180deg, #ff00cc, #a000ff);
+    border-radius: 3px;
+  }
+
+  .features {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 70px;
+  }
+
+  .feature {
+    background: linear-gradient(135deg, rgba(255, 0, 204, 0.08), rgba(160, 0, 255, 0.06));
+    border: 1px solid rgba(255, 0, 204, 0.28);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .feature:hover {
+    transform: translateY(-3px);
+    border-color: #ff33dd;
+    box-shadow: 0 10px 30px rgba(255, 0, 204, 0.25);
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff00cc, #a000ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 14px rgba(255, 0, 204, 0.5);
+  }
+
+  .feature h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #ffffff;
+  }
+
+  .feature p {
+    font-size: 0.95rem;
+    color: #d3b8e8;
+    line-height: 1.5;
+  }
+
+  /* Downloads */
+  .downloads {
+    margin-bottom: 70px;
+  }
+
+  .download-card {
+    background: linear-gradient(135deg, rgba(255, 0, 204, 0.14), rgba(140, 0, 255, 0.12));
+    border: 1px solid rgba(255, 0, 204, 0.4);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    box-shadow: 0 8px 40px rgba(255, 0, 204, 0.15);
+  }
+
+  .file-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .file-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff00cc, #a000ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(255, 0, 204, 0.5);
+  }
+
+  .file-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .beta-badge {
+    background: linear-gradient(135deg, #ffb800, #ff7700);
+    color: #1a0a00;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(255, 150, 0, 0.5);
+  }
+
+  .file-meta {
+    font-size: 0.85rem;
+    color: #c9a7e0;
+    margin-top: 4px;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #ff00cc, #a000ff);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 12px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 24px rgba(255, 0, 204, 0.45);
+    white-space: nowrap;
+  }
+
+  .btn-download:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 34px rgba(255, 0, 204, 0.65);
+  }
+
+  .btn-download:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  /* Libraries */
+  .libraries {
+    background: rgba(20, 8, 30, 0.7);
+    border: 1px solid rgba(255, 0, 204, 0.25);
+    border-radius: 18px;
+    padding: 26px 28px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(8px);
+  }
+
+  .libraries-hint {
+    font-size: 0.9rem;
+    color: #c9a7e0;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .lib-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .lib-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 0, 204, 0.06);
+    border: 1px solid rgba(255, 0, 204, 0.18);
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+    font-size: 0.95rem;
+    color: #ffb3f0;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .lib-item:hover {
+    border-color: rgba(255, 0, 204, 0.5);
+    background: rgba(255, 0, 204, 0.1);
+  }
+
+  .lib-item::before {
+    content: '📦';
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .lib-item code {
+    color: #ffe0ff;
+    font-weight: 600;
+  }
+
+  .pip-command {
+    margin-top: 20px;
+    padding: 16px 18px;
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 3px solid #ff00cc;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    color: #c4ffd1;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .pip-command::before {
+    content: '$ ';
+    color: #ff66dd;
+    font-weight: 700;
+  }
+
+  /* Note */
+  .note {
+    background: linear-gradient(135deg, rgba(255, 180, 0, 0.1), rgba(255, 0, 204, 0.08));
+    border-left: 4px solid #ffb800;
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .note-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .note p {
+    font-size: 0.98rem;
+    color: #f0dcc4;
+    line-height: 1.6;
+  }
+
+  .note strong {
+    color: #ffcc55;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 60px 16px 40px; }
+    .download-card { padding: 22px; }
+    .btn-download { width: 100%; justify-content: center; }
+    .file-info { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>итд magenta</h1>
+</header>
+
+<main>
+
+  <!-- Особенности -->
+  <h2 class="section-title">Особенности</h2>
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <div>
+        <h3>Локальная настройка приложения</h3>
+        <p>Поставьте в приложении цвет лайков и задний план — картинку или просто сплошной цвет.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✨</div>
+      <div>
+        <h3>Украшения профиля</h3>
+        <p>Поставьте вашему профилю собственный задний план, а нику — свой шрифт и граунд.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✅</div>
+      <div>
+        <h3>Галочка итд magenta</h3>
+        <p>Вы можете получить маджентовую галочку от самой модификации.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Скачивание -->
+  <h2 class="section-title">Файлы для скачивания</h2>
+  <div class="downloads">
+    <div class="download-card">
+      <div class="file-info">
+        <div class="file-icon">🐍</div>
+        <div>
+          <div class="file-name">
+            итд magenta.py
+            <span class="beta-badge">бета-тест файл</span>
+          </div>
+          <div class="file-meta">Python-скрипт · модификация итд magenta</div>
+        </div>
+      </div>
+      <a class="btn-download" href="итд magenta.py" download="итд magenta.py">
+        ⬇ Скачать
+      </a>
+    </div>
+  </div>
+
+  <!-- Библиотеки -->
+  <h2 class="section-title">Необходимые библиотеки</h2>
+  <div class="libraries">
+    <p class="libraries-hint">
+      Указаны только сторонние библиотеки, которые не входят в стандартную поставку Python и устанавливаются через <code style="color:#ffb3f0">pip</code>:
+    </p>
+    <ul class="lib-list">
+      <li class="lib-item"><code>PyQt6</code></li>
+      <li class="lib-item"><code>PyQt6-WebEngine</code></li>
+    </ul>
+    <div class="pip-command">pip install PyQt6 PyQt6-WebEngine</div>
+  </div>
+
+  <!-- Пометка -->
+  <div class="note">
+    <div class="note-icon">⚠️</div>
+    <p>
+      <strong>Пометка:</strong> запустится только на ПК — любой операционной системы, на которой можно скачать Python.
+      Желателен <strong>Python 3</strong>, но можно, конечно, <strong>Python 2</strong> тоже.
+    </p>
+  </div>
+
+</main>
+
+</body>
+</html>
