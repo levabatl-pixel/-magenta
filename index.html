@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>итд magenta - скачать</title>
+<title>итд magenta — скачать</title>
 <style>
   * {
     margin: 0;
@@ -137,6 +137,8 @@
   /* Downloads */
   .downloads {
     margin-bottom: 70px;
+    display: grid;
+    gap: 18px;
   }
 
   .download-card {
@@ -150,6 +152,53 @@
     gap: 24px;
     flex-wrap: wrap;
     box-shadow: 0 8px 40px rgba(255, 0, 204, 0.15);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .download-card:hover {
+    transform: translateY(-3px);
+    border-color: #ff33dd;
+    box-shadow: 0 12px 48px rgba(255, 0, 204, 0.25);
+  }
+
+  /* Beta card — column layout with embedded requirements */
+  .download-card.beta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .download-card.beta .beta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .beta-divider {
+    height: 1px;
+    margin: 26px 0 24px;
+    background: linear-gradient(90deg, transparent, rgba(255, 0, 204, 0.4), transparent);
+  }
+
+  .beta-sub {
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ff66dd;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .beta-sub::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    background: linear-gradient(180deg, #ff00cc, #a000ff);
+    border-radius: 2px;
   }
 
   .file-info {
@@ -228,20 +277,11 @@
     transform: translateY(0) scale(0.99);
   }
 
-  /* Libraries */
-  .libraries {
-    background: rgba(20, 8, 30, 0.7);
-    border: 1px solid rgba(255, 0, 204, 0.25);
-    border-radius: 18px;
-    padding: 26px 28px;
-    margin-bottom: 40px;
-    backdrop-filter: blur(8px);
-  }
-
+  /* Libraries (inside beta card) */
   .libraries-hint {
     font-size: 0.9rem;
     color: #c9a7e0;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     line-height: 1.5;
   }
 
@@ -282,7 +322,7 @@
   }
 
   .pip-command {
-    margin-top: 20px;
+    margin-top: 16px;
     padding: 16px 18px;
     background: rgba(0, 0, 0, 0.45);
     border-left: 3px solid #ff00cc;
@@ -300,7 +340,7 @@
     font-weight: 700;
   }
 
-  /* Note */
+  /* Note (inside beta card) */
   .note {
     background: linear-gradient(135deg, rgba(255, 180, 0, 0.1), rgba(255, 0, 204, 0.08));
     border-left: 4px solid #ffb800;
@@ -331,6 +371,7 @@
     .download-card { padding: 22px; }
     .btn-download { width: 100%; justify-content: center; }
     .file-info { width: 100%; }
+    .download-card.beta .beta-row { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
@@ -375,43 +416,66 @@
   <!-- Скачивание -->
   <h2 class="section-title">Файлы для скачивания</h2>
   <div class="downloads">
+
+    <!-- EXE -->
     <div class="download-card">
       <div class="file-info">
-        <div class="file-icon">🐍</div>
+        <div class="file-icon">💻</div>
         <div>
           <div class="file-name">
-            итд magenta.py
-            <span class="beta-badge">бета-тест файл</span>
+            итд magenta.exe
           </div>
-          <div class="file-meta">Python-скрипт · модификация итд magenta</div>
+          <div class="file-meta">Исполняемый файл · Windows</div>
         </div>
       </div>
-      <a class="btn-download" href="итд magenta.py" download="итд magenta.py">
+      <a class="btn-download" href="https://drive.google.com/uc?export=download&id=1JpNHtV_KEABRhOpI6uX--KLyfiBu6_Vw" target="_blank" rel="noopener">
         ⬇ Скачать
       </a>
     </div>
-  </div>
 
-  <!-- Библиотеки -->
-  <h2 class="section-title">Необходимые библиотеки</h2>
-  <div class="libraries">
-    <p class="libraries-hint">
-      Указаны только сторонние библиотеки, которые не входят в стандартную поставку Python и устанавливаются через <code style="color:#ffb3f0">pip</code>:
-    </p>
-    <ul class="lib-list">
-      <li class="lib-item"><code>PyQt6</code></li>
-      <li class="lib-item"><code>PyQt6-WebEngine</code></li>
-    </ul>
-    <div class="pip-command">pip install PyQt6 PyQt6-WebEngine</div>
-  </div>
+    <!-- PY + requirements -->
+    <div class="download-card beta">
+      <div class="beta-row">
+        <div class="file-info">
+          <div class="file-icon">🐍</div>
+          <div>
+            <div class="file-name">
+              итд magenta.py
+              <span class="beta-badge">бета-тест файл</span>
+            </div>
+            <div class="file-meta">Python-скрипт · модификация итд magenta</div>
+          </div>
+        </div>
+        <a class="btn-download" href="итд magenta.py" download="итд magenta.py">
+          ⬇ Скачать
+        </a>
+      </div>
 
-  <!-- Пометка -->
-  <div class="note">
-    <div class="note-icon">⚠️</div>
-    <p>
-      <strong>Пометка:</strong> запустится только на ПК — любой операционной системы, на которой можно скачать Python.
-      Желателен <strong>Python 3</strong>, но можно, конечно, <strong>Python 2</strong> тоже.
-    </p>
+      <div class="beta-divider"></div>
+
+      <!-- Библиотеки -->
+      <div class="beta-sub">Необходимые библиотеки</div>
+      <p class="libraries-hint">
+        Указаны только сторонние библиотеки, которые не входят в стандартную поставку Python и устанавливаются через <code style="color:#ffb3f0">pip</code>:
+      </p>
+      <ul class="lib-list">
+        <li class="lib-item"><code>PyQt6</code></li>
+        <li class="lib-item"><code>PyQt6-WebEngine</code></li>
+      </ul>
+      <div class="pip-command">pip install PyQt6 PyQt6-WebEngine</div>
+
+      <div class="beta-divider"></div>
+
+      <!-- Пометка -->
+      <div class="note">
+        <div class="note-icon">⚠️</div>
+        <p>
+          <strong>Пометка:</strong> запустится только на ПК — любой операционной системы, на которой можно скачать Python.
+          Желателен <strong>Python 3</strong>, но можно, конечно, <strong>Python 2</strong> тоже.
+        </p>
+      </div>
+    </div>
+
   </div>
 
 </main>
